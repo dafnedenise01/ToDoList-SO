@@ -1,0 +1,10 @@
+// views/entity_form.templ
+package views
+
+templ EntityForm() {
+    <form method="POST" action="/">
+        <input type="text" id="titleInput" name="title" placeholder="Título de la tarea" required>
+        <input type="text" id="descInput" name="description" placeholder="Descripción" required>
+        <button type="submit">Agregar tarea</button>
+    </form>
+}

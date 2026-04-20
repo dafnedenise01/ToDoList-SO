@@ -1,0 +1,16 @@
+// views/index.templ
+package views
+
+import (
+
+    "ToDoList/repository"
+)
+
+templ IndexPage(tasks []repository.Task) {
+    @Layout("Mi Lista de Tareas",
+        templ.Join(
+            EntityForm(),
+            EntityList(tasks),
+        ),
+    )
+}

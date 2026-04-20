@@ -1,0 +1,54 @@
+// views/edit.templ
+package views
+
+import (
+    "fmt"
+    "ToDoList/repository"
+)
+
+templ EditPage(task repository.Task) {
+    @Layout("Editar tarea",
+        EditForm(task),
+    )
+}
+
+templ EditForm(task repository.Task) {
+    <div>
+        <h2>Editar tarea</h2>
+
+        <form method="POST" action={ fmt.Sprintf("/update/%d", task.ID) }>
+            
+            <input type="text"
+                   name="title"
+                   value={ task.Title }
+                   required />
+
+            <input type="text"
+                   name="description"
+                   value={ task.Description }
+                   required />
+
+            <select name="status">
+    <option disabled selected>Seleccionar estado</option>
+
+    <option value="Pendiente" selected?={ task.Status == "Pendiente" }>
+        Pendiente
+    </option>
+
+    <option value="Comenzada" selected?={ task.Status == "Comenzada" }>
+        Comenzada
+    </option>
+
+    <option value="Completada" selected?={ task.Status == "Completada" }>
+        Completada
+    </option>
+</select>
+
+
+            <button type="submit">Guardar cambios</button>
+        </form>
+
+        <a href="/" class="back-link">← Volver</a>
+
+    </div>
+}

@@ -1,0 +1,38 @@
+// views/entity_list.templ
+package views
+
+import (
+    "fmt"
+    "strings"
+    "ToDoList/repository"
+)
+
+templ EntityList(tasks []repository.Task) {
+    <h2>Listado de tareas</h2>
+    <div id="taskList">
+        for _, task := range tasks {
+            <div class="task">
+                <h3>{ task.Title }</h3>
+                <p><strong>Descripción:</strong> { task.Description }</p>
+                <p><strong>Estado:</strong>
+                    <span class={ fmt.Sprintf("status %s", strings.ToLower(task.Status)) }>
+                        { task.Status }
+                    </span>
+                </p>
+                <p class="created-at">
+                    Creada el: { task.CreatedAt.Format("02/01/2006 15:04") }
+                </p>
+
+                <form action={ fmt.Sprintf("/edit/%d", task.ID) } method="GET">
+                    <button class="delete-btn">Editar</button>
+                </form>
+
+
+                <form action={ fmt.Sprintf("/delete/%d", task.ID) } method="POST">
+                    <button class="delete-btn">Eliminar</button>
+                </form>
+            </div>
+        }
+    </div>
+}
+
